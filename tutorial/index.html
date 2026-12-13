@@ -65,7 +65,7 @@ footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 <section class="band"><div class="wrap hero">
   <div>
     <h1>Learn your two Moogs one knob at a time</h1>
-    <p>Each lesson teaches one idea. The knob picture shows where to set things, the steps tell you what to turn, and the red box says what you should hear. Work top to bottom and tick each lesson off when the sound makes sense to you.</p>
+    <p>Each lesson teaches one idea and links one short video. The knob picture shows where to set things, the steps tell you what to turn, and the red box says what you should hear. Work top to bottom and tick each lesson off when the sound makes sense to you.</p>
     <div class="prog"><div class="bar"><i id="pbar"></i></div><small id="ptext"></small></div>
   </div>
   <svg viewBox="0 0 520 300" role="img" aria-label="Signal flow: oscillator into mixer into filter into amplifier into your speakers, shaped by the envelope">
@@ -399,6 +399,9 @@ const L=[
  why:'You started with one oscillator and a volume knob. Now one instrument\'s modulation source is shaping another instrument\'s sound. That is everything: sources, modifiers, modulators and cables. From here, Moog\'s patch books and your own experiments are the next lessons.'}
 ];
 
+const V=[{"url": "https://www.youtube.com/watch?v=EiSnh4MKCIY", "title": "An Introduction to the Moog Mother-32", "ch": "Learning Modular (Chris Meyer)"}, {"url": "https://www.youtube.com/watch?v=yE-o5lmvPmY", "title": "Signal Flow and Interface Layout (Part 2)", "ch": "Braintree56"}, {"url": "https://www.youtube.com/watch?v=MPZU4XPxmMA", "title": "Oscillator Overview (Part 3)", "ch": "Braintree56"}, {"url": "https://www.youtube.com/watch?v=6yWjgwpWz70", "title": "The Filter and Filter Modulation (Part 4)", "ch": "Braintree56"}, {"url": "https://www.youtube.com/watch?v=KiqAqyJeG_4", "title": "Low-Pass Filter as Second Oscillator", "ch": "Moog Music"}, {"url": "https://www.youtube.com/watch?v=NEhu8Pif9v4&t=46s", "title": "Mother-32 Deep Dive, VCO section", "ch": "XNB"}, {"url": "https://www.youtube.com/watch?v=NEhu8Pif9v4&t=321s", "title": "Mother-32 Deep Dive, VCA then EG", "ch": "XNB"}, {"url": "https://www.youtube.com/watch?v=kAT5RDN1Oyk", "title": "Using the Sequencer in Keyboard Mode (Part 7)", "ch": "Braintree56"}, {"url": "https://www.youtube.com/watch?v=NEhu8Pif9v4&t=481s", "title": "Mother-32 Deep Dive, EG section", "ch": "XNB"}, {"url": "https://www.youtube.com/watch?v=YHWBc6deAG0", "title": "Mother-32, LFO Basics", "ch": "Moog Music"}, {"url": "https://www.youtube.com/watch?v=9xzCQrAM0oU", "title": "Programming Sequences Using Step Mode (Part 10)", "ch": "Braintree56"}, {"url": "https://www.youtube.com/watch?v=NEhu8Pif9v4&t=2325s", "title": "Mother-32 Deep Dive, Accent and Rest", "ch": "XNB"}, {"url": "https://www.youtube.com/watch?v=bjhponS_YiI", "title": "Patchbay Overview (Part 12)", "ch": "Braintree56"}, {"url": "https://www.youtube.com/watch?v=hfvEy4rmwao", "title": "DFAM Lesson 1: Overview and Basics", "ch": "EthanJamesMusic"}, {"url": "https://www.youtube.com/watch?v=cQQM1Dhigvo", "title": "DFAM Part 4: VCOs and the Mixer", "ch": "Braintree56"}, {"url": "https://www.youtube.com/watch?v=vtE1OtLHNGo", "title": "DFAM, Kick Snare Patch", "ch": "Moog Music"}, {"url": "https://www.youtube.com/watch?v=PA0BTPIsuAs", "title": "DFAM Part 7: Using the Sequencer", "ch": "Braintree56"}, {"url": "https://www.youtube.com/watch?v=RbuZq_xjpnw", "title": "DFAM Lesson 2: Oscillators and Interactions", "ch": "EthanJamesMusic"}, {"url": "https://www.youtube.com/watch?v=Tpz_0Nthbu4", "title": "DFAM Part 6: Using the VCA", "ch": "Braintree56"}, {"url": "https://www.youtube.com/watch?v=mNkaItUXCAI", "title": "How to Tempo Sync Mother-32 & DFAM", "ch": "Moog Music"}, {"url": "https://www.youtube.com/watch?v=BcRT5E6dZ8Q", "title": "Moog Sound Studio Patch Walkthrough", "ch": "Braintree56"}, {"url": "https://www.youtube.com/watch?v=hbE0NqvfYTE", "title": "Using DFAM as Additional Oscillators", "ch": "Moog Music"}];
+L.forEach((l,i)=>{l.video=V[i]});
+
 const ang=h=>(h-12)*30; // 7 -> -150deg, 17 -> +150deg
 const knob=k=>{
  if(k.sw) return `<div class="knob${k.hot?' hot':''}"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="8" width="20" height="48" rx="4" fill="#2a2a2a" stroke="#555"/><rect x="25" y="13" width="14" height="18" rx="3" fill="#e8e2d6"/></svg><b>${k.n}</b>${k.sw}</div>`;
@@ -422,7 +425,7 @@ const lessonHTML=(l,i)=>l.soon
      <div><h4>Do this</h4><ol class="steps">${l.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
        <div class="listen"><b>Listen for:</b> ${l.listen}</div>
        <p class="why"><b>Why it matters:</b> ${l.why}</p>
-       ${l.video?`<p class="video">Watch: <a href="${l.video.url}">${l.video.title}</a></p>`:''}
+       ${l.video?`<p class="video"><b>Watch:</b> <a href="${l.video.url}">${l.video.title}</a> (${l.video.ch})</p>`:''}
      </div>
    </div></article>`;
 
