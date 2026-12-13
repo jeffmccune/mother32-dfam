@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mother-32 and DFAM tutorial</title>
+<meta name="claude:search" content="A progressive, step-by-step beginner tutorial for the Moog Mother-32 synthesizer and DFAM drum machine. Each lesson teaches one concept with knob diagrams showing where to set controls, what to do, and what to listen for, and lessons can be ticked off as done. Styled like a black synth panel with walnut trim.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121212;--panel:#1c1c1c;--ink:#f1ede4;--dim:#b4ada0;--wood:#7a4a2a;--wood2:#a8693d;--red:#ff3b2f;--line:#3a3a3a}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+a{color:var(--ink)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:linear-gradient(90deg,var(--wood),var(--wood2) 50%,var(--wood));padding:10px max(5vw,16px)}
+header .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:Archivo;font-weight:700;color:#fff3e4}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{color:var(--dim);max-width:60ch}
+.prog{margin-top:20px}
+.bar{height:10px;background:#2b2b2b;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);width:0}
+.prog small{color:var(--dim)}
+.hero svg{width:100%;height:auto;display:block}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);background:#0b0b0b;border-block:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:2}
+nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:22px;background:#222;font-size:14px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a.done::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+nav a.soon{color:#777}
+.part{font-family:Archivo;font-size:clamp(26px,3.4vw,38px);margin:0 0 6px}
+.partnote{color:var(--dim);margin:0 0 28px;max-width:70ch}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,36px);margin-bottom:28px}
+.lesson.soon{opacity:.6}
+.lhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.lhead h3{font-size:clamp(24px,3vw,34px)}
+.num{color:var(--red);font-family:Archivo;font-weight:700}
+.goal{font-size:18px;color:var(--ink);max-width:70ch;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:22px}
+.knobs{display:flex;flex-wrap:wrap;gap:10px 18px;background:#0e0e0e;border-radius:10px;padding:16px;align-content:flex-start}
+.knob{width:96px;text-align:center;font-size:13px;color:var(--dim)}
+.knob b{display:block;color:var(--ink);font-family:Archivo;font-size:12.5px;letter-spacing:.02em}
+.knob svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.knob.hot b{color:var(--red)}
+h4{font-family:Archivo;font-size:17px;margin:0 0 8px}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin-bottom:10px}
+.listen{border-left:3px solid var(--red);padding:8px 14px;margin-top:18px;background:#181010}
+.why{color:var(--dim);margin-top:16px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}
+.check input{width:22px;height:22px;accent-color:var(--red)}
+.ph{margin-top:18px}.patch{list-style:none;padding:0;margin:0}.patch li{padding:10px 12px;margin-bottom:6px;background:#0e0e0e;border-radius:8px;border-left:3px solid var(--red)}
+.video{margin-top:14px;font-size:15px}
+footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero,.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span>Mother-32 + DFAM</span><span>A first-week course</span></div></header>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>Learn your two Moogs one knob at a time</h1>
+    <p>Each lesson teaches one idea. The knob picture shows where to set things, the steps tell you what to turn, and the red box says what you should hear. Work top to bottom and tick each lesson off when the sound makes sense to you.</p>
+    <div class="prog"><div class="bar"><i id="pbar"></i></div><small id="ptext"></small></div>
+  </div>
+  <svg viewBox="0 0 520 300" role="img" aria-label="Signal flow: oscillator into mixer into filter into amplifier into your speakers, shaped by the envelope">
+    <defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#6b3f22"/><stop offset="1" stop-color="#a8693d"/></linearGradient></defs>
+    <rect x="0" y="0" width="520" height="300" rx="14" fill="url(#w)"/>
+    <rect x="18" y="18" width="484" height="264" rx="8" fill="#0d0d0d"/>
+    <g font-family="Archivo,sans-serif" font-weight="700" font-size="15" fill="#f1ede4" text-anchor="middle">
+      <g id="blocks"></g>
+    </g>
+    <g stroke="#ff3b2f" stroke-width="3" fill="none" marker-end="url(#a)">
+      <path d="M118 110H142"/><path d="M226 110H250"/><path d="M334 110H358"/><path d="M442 110 Q470 110 470 150 V200"/>
+      <path d="M380 230 V142"/>
+    </g>
+    <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff3b2f"/></marker></defs>
+    <g font-family="Inter,sans-serif" font-size="12" fill="#b4ada0" text-anchor="middle">
+      <text x="76" y="72">makes the tone</text><text x="184" y="72">blends sources</text><text x="292" y="72">shapes the color</text><text x="400" y="72">sets loudness</text>
+      <text x="476" y="222">to your</text><text x="476" y="238">speakers</text>
+    </g>
+    <rect x="315" y="232" width="130" height="40" rx="6" fill="#262626" stroke="#555"/>
+    <text x="380" y="257" font-family="Archivo,sans-serif" font-weight="700" font-size="14" fill="#f1ede4" text-anchor="middle">EG (envelope)</text>
+    <text x="300" y="257" font-family="Inter,sans-serif" font-size="12" fill="#b4ada0" text-anchor="end">opens and closes it per note</text>
+  </svg>
+</div></section>
+
+<nav class="scroll" id="nav"></nav>
+
+<main class="band"><div class="wrap" id="course"></div></main>
+
+<footer class="band"><div class="wrap">
+  <p>Panel names follow Moog's Mother-32 and DFAM owner's manuals. Knob positions use clock-face language: fully counterclockwise is about 7 o'clock, straight up is 12 o'clock, fully clockwise is about 5 o'clock. Your ticks are saved in this browser only.</p>
+</div></footer>
+
+<script>
+{
+const parts=[
+ {id:'m32',title:'Part 1: Mother-32',note:'The Mother-32 is a complete one-voice synthesizer. You will build up its signal path one block at a time: oscillator, mixer, filter, envelope and amplifier, then modulation, then the sequencer.'},
+ {id:'dfam',title:'Part 2: DFAM',note:'DFAM (Drummer From Another Mother) is a percussion synth with an 8-step sequencer. It uses the same building blocks you just learned, but every envelope is a quick hit.'},
+ {id:'both',title:'Part 3: Both together',note:'Patch cables let one instrument play or shape the other. This is where the two boxes start acting like one system.'}
+];
+
+// Knob positions are clock hours: 7 = fully counterclockwise, 12 = center, 17 = fully clockwise (5 o'clock).
+// Switches use sw:'LABEL' instead of h.
+const L=[
+{id:'l0',part:'m32',title:'Get set up safely',
+ goal:'Get sound from the Mother-32 to your speakers or headphones without any surprises.',
+ knobs:[{n:'VOLUME',h:7,hot:1}],
+ steps:[
+  'Turn the Mother-32 <b>VOLUME</b> knob fully counterclockwise (all the way left) before anything else.',
+  'Connect a 1/4-inch cable from the Mother-32 audio <b>OUTPUT</b> on the back panel to your mixer, audio interface, amp or powered speaker. Headphones work in the same jack.',
+  'Start with your speaker or interface volume low as well. Synths can be much louder than music playback.',
+  'Ignore the DFAM for now. Leave its VOLUME down so it stays quiet while you learn the Mother-32.'
+ ],
+ listen:'Silence is the right result here. Nothing should be playing yet.',
+ why:'Turning volume down first is the habit that protects your ears and speakers every time you change a patch.'},
+
+{id:'l1',part:'m32',title:'The oscillator makes the tone',
+ goal:'Hear the raw voltage-controlled oscillator (VCO) as a steady drone, and learn that FREQUENCY sets the pitch.',
+ knobs:[{n:'VCA MODE',sw:'ON',hot:1},{n:'MIX',h:7},{n:'CUTOFF',h:17},{n:'RESONANCE',h:7},{n:'VCO MOD AMOUNT',h:7},{n:'VCF MOD AMOUNT',h:7},{n:'GLIDE',h:7},{n:'VCO WAVE',sw:'SAW'},{n:'FREQUENCY',h:12,hot:1},{n:'VOLUME',h:10}],
+ steps:[
+  'Set every knob as shown. MIX fully left means you hear only the oscillator. CUTOFF fully right means the filter is wide open and changes nothing yet.',
+  'Flip the <b>VCA MODE</b> switch to <b>ON</b>. This holds the amplifier open, so sound passes continuously without pressing a key.',
+  'Slowly raise <b>VOLUME</b> to around 10 o\'clock until you hear a steady buzzy tone. That is the sawtooth wave.',
+  'Turn <b>FREQUENCY</b> slowly right, then left. Notice the pitch rising and falling smoothly, with no fixed notes in between.',
+  'Return FREQUENCY to 12 o\'clock.'
+ ],
+ listen:'A bright, buzzy, constant tone. Turning FREQUENCY sweeps it from a low rumble to a high whine. If it is silent, check VCA MODE is ON and MIX is fully left.',
+ why:'Every sound on a subtractive synth starts at the oscillator. FREQUENCY is how fast the wave repeats, which your ear hears as pitch. VCA MODE ON is a "drone" setting: perfect for learning, because you can turn knobs with both hands while it plays.'},
+
+{id:'l2',part:'m32',title:'Waveforms and pulse width',
+ goal:'Hear the difference between the sawtooth and pulse waves, and how PULSE WIDTH changes the pulse\'s character.',
+ knobs:[{n:'VCA MODE',sw:'ON'},{n:'VCO WAVE',sw:'PULSE',hot:1},{n:'PULSE WIDTH',h:12,hot:1},{n:'MIX',h:7},{n:'CUTOFF',h:17},{n:'FREQUENCY',h:12},{n:'VOLUME',h:10}],
+ steps:[
+  'Keep the drone from Lesson 1 running.',
+  'Flip <b>VCO WAVE</b> back and forth between <b>SAW</b> and <b>PULSE</b> a few times. Listen to how the tone color changes while the pitch stays the same.',
+  'Leave it on <b>PULSE</b>. Set <b>PULSE WIDTH</b> to 12 o\'clock: this is close to a square wave.',
+  'Slowly turn PULSE WIDTH toward either end. The sound gets thinner and more nasal as the pulse gets narrower.',
+  'Bring PULSE WIDTH back to 12 o\'clock.'
+ ],
+ listen:'Saw is bright and brassy, like strings or brass. A square pulse is hollow, like a clarinet. A narrow pulse is reedy and thin. Pitch never changes, only the "color" (timbre).',
+ why:'Waveform shape decides which harmonics (overtones) are in the sound. The filter, coming next, works by removing some of those harmonics, so the richer the wave, the more the filter has to work with.'},
+
+{id:'l3',part:'m32',title:'The filter darkens the sound',
+ goal:'Learn what the voltage-controlled filter (VCF) does by sweeping CUTOFF over the sawtooth drone.',
+ knobs:[{n:'VCA MODE',sw:'ON'},{n:'VCO WAVE',sw:'SAW'},{n:'VCF MODE',sw:'LOW PASS'},{n:'CUTOFF',h:17,hot:1},{n:'RESONANCE',h:7},{n:'MIX',h:7},{n:'FREQUENCY',h:11},{n:'VOLUME',h:10}],
+ steps:[
+  'Keep the drone running with <b>VCO WAVE</b> on <b>SAW</b>. Set <b>FREQUENCY</b> a little left of center so the note is lowish.',
+  'Make sure <b>VCF MODE</b> is on <b>LOW PASS</b>.',
+  'Turn <b>CUTOFF</b> very slowly from fully right down to fully left. Take about ten seconds.',
+  'Sweep it back up. Then park it around 12 o\'clock and compare with fully right.',
+  'Try <b>VCF MODE</b> on <b>HI PASS</b> and sweep again. Then return to LOW PASS and CUTOFF fully right.'
+ ],
+ listen:'In LOW PASS the tone goes from bright to muffled to a dull thud, then silence near fully left. The pitch stays the same. In HI PASS the opposite happens: the bass disappears and it turns thin and fizzy.',
+ why:'Moog\'s manual gives the CUTOFF range as 20 Hz to 20 kHz, the whole range of hearing. The low pass filter lets frequencies below the cutoff through and removes those above it. This "start bright, then take away" approach is called subtractive synthesis, and the filter is where most of a Moog\'s character lives.'},
+
+{id:'l4',part:'m32',title:'Resonance adds a peak',
+ goal:'Hear how RESONANCE emphasizes the frequencies right at the cutoff point, and how it can make the filter sing on its own.',
+ knobs:[{n:'VCA MODE',sw:'ON'},{n:'VOLUME',h:9,hot:1},{n:'CUTOFF',h:12},{n:'RESONANCE',h:7,hot:1},{n:'MIX',h:7},{n:'VCO WAVE',sw:'SAW'}],
+ steps:[
+  'Turn <b>VOLUME</b> down to about 9 o\'clock first. High resonance gets loud and piercing.',
+  'Set <b>CUTOFF</b> to 12 o\'clock. Raise <b>RESONANCE</b> to 12 o\'clock.',
+  'Sweep CUTOFF slowly up and down. Notice the "wah" or "yow" quality.',
+  'Raise RESONANCE past 3 o\'clock. Sweep CUTOFF again: you will hear a whistling sine tone following the knob.',
+  'Turn MIX to about 12 o\'clock and back. Then set RESONANCE back to fully left and CUTOFF fully right.'
+ ],
+ listen:'At moderate resonance, a sharp whistly peak rides on top of the tone as you sweep, like a vowel sound. Above 3 o\'clock the filter starts to oscillate and produces a pitch of its own, even fighting with the oscillator\'s pitch.',
+ why:'Resonance feeds the filter\'s output back into itself, boosting the frequencies at the cutoff. Moog notes that settings above 3 o\'clock make the filter self-oscillate, which turns it into a second sound source. That squelchy sweep is the classic acid and synth-bass sound.'},
+
+{id:'l5',part:'m32',title:'Noise and the mixer',
+ goal:'Use the MIX knob to blend the oscillator with the built-in white noise generator.',
+ knobs:[{n:'VCA MODE',sw:'ON'},{n:'MIX',h:17,hot:1},{n:'CUTOFF',h:17},{n:'RESONANCE',h:7},{n:'VOLUME',h:9}],
+ steps:[
+  'Turn <b>MIX</b> fully right. The oscillator disappears and you hear hiss.',
+  'Sweep <b>CUTOFF</b> down and up slowly. Then add some <b>RESONANCE</b> (around 1 o\'clock) and sweep again.',
+  'Set MIX to 12 o\'clock: half oscillator, half noise. Then try 9 o\'clock, a little grit added to the tone.',
+  'Return MIX fully left, RESONANCE fully left, CUTOFF fully right.'
+ ],
+ listen:'Noise has no pitch, just "shhh". Through a closed filter it becomes rumble or wind, and with resonance it whistles like wind through a gap. Mixed lightly with the VCO it adds breath and grit.',
+ why:'Fully left on MIX is the VCO, fully right is white noise. If you ever plug a cable into the EXT. AUDIO jack, that signal replaces noise on the right side of MIX, so you can run any sound (even the DFAM) through the Mother-32 filter. Noise is also the raw material for snares, hats and wind effects.'},
+
+{id:'l6',part:'m32',title:'Notes: the envelope and the VCA',
+ goal:'Switch from a drone to real notes. The envelope generator (EG) shapes each note\'s loudness over time.',
+ knobs:[{n:'VCA MODE',sw:'EG',hot:1},{n:'ATTACK',h:7,hot:1},{n:'DECAY',h:12,hot:1},{n:'SUSTAIN',sw:'ON',hot:1},{n:'MIX',h:7},{n:'CUTOFF',h:15},{n:'VOLUME',h:10}],
+ steps:[
+  'Flip <b>VCA MODE</b> to <b>EG</b>. The drone stops. Now the amplifier only opens when a note plays.',
+  'Press and hold any key on the keyboard, then let go. With <b>SUSTAIN</b> ON the note holds as long as you hold the key, then fades over the DECAY time.',
+  'Turn <b>ATTACK</b> to 2 o\'clock and play again: the note now swells in slowly. Return ATTACK fully left.',
+  'Flip <b>SUSTAIN</b> to OFF. Set <b>DECAY</b> to 9 o\'clock and tap keys: short plucks. Turn DECAY up to 2 o\'clock: longer, bell-like fades.',
+  'Try a "pad": ATTACK 1 o\'clock, DECAY 2 o\'clock, SUSTAIN ON, and hold one note at a time (the Mother-32 is monophonic: one note at once).'
+ ],
+ listen:'Fast attack plus short decay, sustain off: a pluck. Slow attack: a swell like a bowed string. Sustain on: an organ-like held note. The pitch and color stay the same; only the loudness shape changes.',
+ why:'The VCA (voltage-controlled amplifier) is a volume knob that the envelope turns for you on every note. Moog\'s manual explains that with SUSTAIN ON the EG holds at maximum while a note is held; with it OFF the EG moves to decay as soon as the attack finishes or the key is released. Every sequenced and played sound from here on uses VCA MODE EG.'},
+
+{id:'l7',part:'m32',title:'Playing the keyboard',
+ goal:'Get around the 13-note keyboard: choosing octaves and adding GLIDE between notes.',
+ knobs:[{n:'VCA MODE',sw:'EG'},{n:'ATTACK',h:7},{n:'DECAY',h:12},{n:'SUSTAIN',sw:'ON'},{n:'GLIDE',h:7,hot:1},{n:'FREQUENCY',h:12},{n:'VOLUME',h:10}],
+ steps:[
+  'Play the keys from left to right: that is one octave of a chromatic scale, C to C.',
+  'Press the left arrow button (<b>KB</b>) a few times and play again. Then press the right arrow (<b>STEP</b>). The red OCTAVE/LOCATION LEDs show which of the 8 octaves you are in.',
+  'If the instrument sounds out of tune with other music, use <b>FREQUENCY</b> to fine-tune it. It is the master tuning for the keyboard.',
+  'Turn <b>GLIDE</b> to 12 o\'clock. Hold one key, then press another before letting go. The pitch slides between them.',
+  'Turn GLIDE to 3 o\'clock for slow swoops, then back to fully left.'
+ ],
+ listen:'Each octave button press shifts everything by 12 notes. GLIDE makes the oscillator slide smoothly to each new note instead of jumping, like a trombone or a singer. More GLIDE means a longer slide.',
+ why:'The keyboard sends a pitch voltage (1 volt per octave) to the VCO and a gate to the envelope. That pairing, pitch plus gate, is the same signal the sequencer and the DFAM will send later. GLIDE is also called portamento, and it is a signature of classic Moog bass lines.'},
+
+{id:'l8',part:'m32',title:'Envelope opens the filter',
+ goal:'Route the envelope to the filter too, so each note gets brighter and then darker. This is the classic Moog bass sound.',
+ knobs:[{n:'VCF MOD SOURCE',sw:'EG',hot:1},{n:'VCF MOD POLARITY',sw:'+',hot:1},{n:'VCF MOD AMOUNT',h:13,hot:1},{n:'CUTOFF',h:9,hot:1},{n:'RESONANCE',h:11},{n:'ATTACK',h:7},{n:'DECAY',h:10},{n:'SUSTAIN',sw:'OFF'},{n:'VCO WAVE',sw:'SAW'},{n:'VOLUME',h:10}],
+ steps:[
+  'Set <b>CUTOFF</b> to 9 o\'clock. Notes sound dull.',
+  'Set <b>VCF MOD SOURCE</b> to <b>EG</b> and <b>VCF MOD POLARITY</b> to <b>+</b>.',
+  'Raise <b>VCF MOD AMOUNT</b> to 1 o\'clock. Set SUSTAIN OFF and DECAY to 10 o\'clock, then play low notes (press KB to go down an octave or two).',
+  'Change DECAY while playing: short decay gives a "tok", longer gives a "bwowww".',
+  'Raise RESONANCE to 1 o\'clock for more squelch. Flip POLARITY to <b>-</b> to hear the filter close on each note instead.'
+ ],
+ listen:'Each note now starts bright and quickly darkens, a percussive "bow" or "dow". More AMOUNT means a bigger sweep; lower CUTOFF means it ends darker.',
+ why:'One envelope is now controlling two things: loudness (through the VCA) and brightness (through the VCF). Moog\'s manual: (+) adds modulation to the cutoff setting and (-) subtracts it. The CUTOFF knob sets where the sweep starts, and the AMOUNT sets how far it goes. This idea of one source modulating a destination is the core skill of synthesis.'},
+
+{id:'l9',part:'m32',title:'The LFO: vibrato and wobble',
+ goal:'Use the low frequency oscillator (LFO) as a hand that keeps turning a knob for you.',
+ knobs:[{n:'LFO RATE',h:12,hot:1},{n:'LFO WAVE',sw:'TRIANGLE',hot:1},{n:'VCO MOD SOURCE',sw:'LFO',hot:1},{n:'VCO MOD DESTINATION',sw:'FREQUENCY',hot:1},{n:'VCO MOD AMOUNT',h:7.5,hot:1},{n:'VCF MOD AMOUNT',h:7},{n:'SUSTAIN',sw:'ON'},{n:'VCA MODE',sw:'EG'}],
+ steps:[
+  'Turn <b>VCF MOD AMOUNT</b> back to fully left and SUSTAIN ON so notes hold. Hold a key while you work (or flip VCA MODE to ON).',
+  'Set <b>VCO MOD SOURCE</b> to <b>LFO</b>, <b>VCO MOD DESTINATION</b> to <b>FREQUENCY</b>, <b>LFO WAVE</b> to <b>TRIANGLE</b>.',
+  'Raise <b>VCO MOD AMOUNT</b> just a hair above fully left. You should hear gentle vibrato. Then try 12 o\'clock: a siren.',
+  'Sweep <b>LFO RATE</b> from slow to fast. Flip LFO WAVE to <b>SQUARE</b>: the pitch now jumps between two notes like a trill.',
+  'Set VCO WAVE to PULSE, DESTINATION to <b>PULSE WIDTH</b>, a small AMOUNT, slow RATE: a shimmering, chorus-like tone. Then set VCF MOD SOURCE to <b>LFO</b> with some VCF MOD AMOUNT for a filter wobble. Return all MOD AMOUNTs to fully left when done.'
+ ],
+ listen:'Small amount, medium rate: natural vibrato. Big amount: sirens and sci-fi. Pulse width modulation sounds lush and moving. LFO on the filter gives the rhythmic "wub".',
+ why:'An LFO is just an oscillator too slow to hear as pitch, used as a control signal. The two MOD sections are the Mother-32\'s built-in patch points: each one picks a source (EG or LFO), a destination and an amount. Anything you hear moving on its own in a synth sound is usually an LFO or an envelope.'},
+
+{id:'l10',part:'m32',title:'Your first sequence',
+ goal:'Record an 8-note pattern into the sequencer in keyboard mode, then play it back and change the tempo.',
+ knobs:[{n:'VCA MODE',sw:'EG'},{n:'ATTACK',h:7},{n:'DECAY',h:10},{n:'SUSTAIN',sw:'OFF'},{n:'VCF MOD SOURCE',sw:'EG'},{n:'VCF MOD AMOUNT',h:13},{n:'CUTOFF',h:10},{n:'TEMPO',h:12,hot:1}],
+ steps:[
+  'Start from the bass sound in Lesson 8 (settings shown).',
+  'Clear the current pattern: hold <b>SHIFT</b> and press <b>RESET</b> and <b>PATTERN</b> together.',
+  'Enter keyboard mode: <b>SHIFT</b> + <b>KB</b>. Start recording: <b>SHIFT</b> + <b>RUN/STOP</b> (its shifted label is REC). The tempo LED turns solid yellow.',
+  'Play 8 keys one at a time. Each key press is stored and the sequencer moves to the next step. Try C, C, D#, C, G, C, F, D# for a moody bass line.',
+  'Press <b>RUN/STOP</b> to stop recording. Press RUN/STOP again to play. Turn <b>TEMPO</b> to change speed (20 to 300 BPM).',
+  'While it plays, press any key: the whole pattern transposes to start from that note. Hold the <b>HOLD</b> button to freeze on the current step.'
+ ],
+ listen:'Your 8 notes looping. All the knobs still work while it plays, so sweep CUTOFF, DECAY and RESONANCE and hear the pattern change in real time. That is "performing" a sequence.',
+ why:'The sequencer is just a robot playing the keyboard: it sends the same pitch and gate signals you were sending by hand. Moog\'s manual calls Keyboard mode the best place to start with the sequencer. The Mother-32 holds 64 patterns (8 banks of 8).'},
+
+{id:'l11',part:'m32',title:'Rests, accents, glide and ratchets',
+ goal:'Add the per-step details that make a sequence groove, then save it.',
+ knobs:[{n:'TEMPO / GATE LENGTH',h:12,hot:1},{n:'GLIDE',h:7,hot:1},{n:'VCF MOD AMOUNT',h:13},{n:'CUTOFF',h:10}],
+ steps:[
+  'Clear the pattern again (<b>SHIFT</b> + <b>RESET</b> + <b>PATTERN</b>) and start recording (<b>SHIFT</b> + <b>RUN/STOP</b>).',
+  '<b>Rest:</b> press <b>REST</b> (the HOLD/REST button) instead of a key to leave a silent step.',
+  '<b>Gate length:</b> while recording, the TEMPO knob sets how long each note is held. Fully left is short and staccato; fully right ties the note into the next step.',
+  '<b>Accent:</b> press <b>ACCENT</b> (the RESET/ACCENT button) while entering a step to make it hit harder. <b>Glide:</b> turn GLIDE right on a step to slide into it, fully left to turn it off for the next step.',
+  '<b>Ratchet:</b> hold SHIFT and turn GLIDE to repeat a step 2 to 4 times within its time (the step LEDs show how many).',
+  'Press RUN/STOP to finish, then RUN/STOP to play. To save: hold <b>SHIFT</b> + <b>RUN/STOP</b> for about a second, pick a slot with the KB/STEP arrows, and press SHIFT + RUN/STOP again to confirm.'
+ ],
+ listen:'Rests make space, accents make some notes pop, glides make notes slide, ratchets make rolls ("drrrt"), and short versus long gates make a line choppy or smooth. Together these turn 8 notes into a riff.',
+ why:'Rhythm and articulation matter as much as which notes you pick. These per-step settings are what make sequencer bass lines feel human. Saving matters too: unsaved edits can be lost when you change patterns.'},
+
+{id:'l12',part:'m32',title:'Your first patch cable',
+ goal:'Learn the patch bay: outputs on one end, inputs on the other, and how a cable overrides the built-in routing.',
+ knobs:[{n:'LFO RATE',h:10,hot:1},{n:'LFO WAVE',sw:'TRIANGLE'},{n:'CUTOFF',h:11},{n:'RESONANCE',h:12},{n:'VCF MOD SOURCE',sw:'EG'},{n:'VCF MOD AMOUNT',h:12}],
+ patch:[['LFO TRIANGLE (out)','VCF CUTOFF (in)'],['VCO PULSE (out)','EXT AUDIO (in), with MIX at 12 o\'clock']],
+ steps:[
+  'Start your sequence playing (Lesson 10 or 11).',
+  'Patch a cable from the <b>LFO TRIANGLE</b> output to the <b>VCF CUTOFF</b> input. Set LFO RATE slow (10 o\'clock).',
+  'Listen: the filter now sweeps slowly with the LFO, while the EG is still doing its per-note sweep through the MOD section. Two modulators on one destination.',
+  'Remove that cable. Patch <b>VCO PULSE</b> out to <b>EXT AUDIO</b> in, set VCO WAVE to SAW and MIX to 12 o\'clock: now you hear saw and pulse together, a fatter sound.',
+  'Remove all cables to return to normal.'
+ ],
+ listen:'The first patch adds a slow breathing filter sweep across the whole pattern. The second makes the tone thicker because two waveforms are mixed.',
+ why:'The Mother-32 is "semi-modular": everything is already wired inside (these internal connections are called normals), so it plays with no cables. Plugging into an input adds to, or replaces, a normal connection. Moog lists 32 jacks: 18 inputs and 14 outputs. Never plug two outputs into each other; output to input is always safe.'},
+
+{id:'l13',part:'dfam',title:'Run the DFAM',
+ goal:'Hear the DFAM\'s sequencer run, and learn its four transport controls: RUN/STOP, TEMPO, ADVANCE and TRIGGER.',
+ knobs:[{n:'VCO 1 FREQUENCY',h:10.5},{n:'VCO 1 EG AMOUNT',h:15,hot:1},{n:'VCO DECAY',h:9},{n:'VCO 1 LEVEL',h:15},{n:'VCO 2 LEVEL',h:7},{n:'NOISE / EXT LEVEL',h:13},{n:'CUTOFF',h:11},{n:'RESONANCE',h:7},{n:'VCF EG AMOUNT',h:15},{n:'VCF DECAY',h:10},{n:'NOISE / VCF MOD',h:9},{n:'VCA EG',sw:'FAST'},{n:'VCA DECAY',h:10},{n:'SEQ PITCH MOD',sw:'OFF'},{n:'TEMPO',h:11,hot:1},{n:'VOLUME',h:7,hot:1}],
+ steps:[
+  'Connect the DFAM\'s audio output (back panel, 1/4 inch) to a second input on your mixer or interface, or swap it into the Mother-32\'s cable for now. VOLUME fully left.',
+  'Set the knobs as shown. These come from the bass drum walkthrough in Moog\'s DFAM manual. Set all eight <b>VELOCITY</b> knobs to 3 o\'clock and all eight <b>PITCH</b> knobs to 12 o\'clock.',
+  'Press <b>RUN/STOP</b> and slowly raise <b>VOLUME</b>. Turn <b>TEMPO</b> to change speed.',
+  'Press RUN/STOP to stop. Press <b>ADVANCE</b> to step forward one step at a time (watch the step LEDs). Press <b>TRIGGER</b> to play the current step without moving.',
+  'Start it again with RUN/STOP.'
+ ],
+ listen:'A steady "boom-tsss" pulse on all eight steps: a thumpy kick with some noise on top. TRIGGER is how you will audition one step while tweaking it.',
+ why:'The DFAM is the same recipe as the Mother-32 (oscillators, mixer, filter, VCA, envelopes), tuned for percussion. Instead of keys it has an 8-step sequencer that always runs in a loop. Every envelope on it is a simple decay, which is exactly what drums are: a hit, then a fade.'},
+
+{id:'l14',part:'dfam',title:'Build a kick drum',
+ goal:'Learn how a pitch envelope makes a kick: a high click that drops quickly to a low thump.',
+ knobs:[{n:'NOISE / EXT LEVEL',h:7,hot:1},{n:'VCO 1 FREQUENCY',h:10,hot:1},{n:'VCO 1 EG AMOUNT',h:15,hot:1},{n:'VCO DECAY',h:9,hot:1},{n:'VCA DECAY',h:11},{n:'CUTOFF',h:12},{n:'VCF EG AMOUNT',h:12}],
+ steps:[
+  'Turn <b>NOISE / EXT LEVEL</b> fully left so you hear only VCO 1. Set VCF EG AMOUNT to 12 o\'clock (no filter sweep) and CUTOFF to 12 o\'clock.',
+  'Turn <b>VCO 1 EG AMOUNT</b> to 12 o\'clock. The kick turns into a flat "boop": no pitch drop.',
+  'Bring it back to 3 o\'clock. Then try fully right: a laser "pew". Left of center makes the pitch dip up instead.',
+  'Change <b>VCO DECAY</b>: short is a tight punchy kick, long is a dropping "boooww" tom or 808-style kick.',
+  'Tune the body with <b>VCO 1 FREQUENCY</b>, and set the length with <b>VCA DECAY</b>. Try VCO 1 WAVE on triangle versus square.'
+ ],
+ listen:'The "click" at the start is the high part of the pitch sweep; the "boom" is where it lands. VCO 1 EG AMOUNT sets how far it drops, VCO DECAY how fast, VCA DECAY how long it rings.',
+ why:'Moog\'s manual notes the EG AMOUNT knobs are bipolar: center means no effect, right pushes pitch up at the hit, left pushes it down. Almost every electronic kick is a sine-ish oscillator with a fast downward pitch sweep, so this one patch teaches you the heart of drum synthesis.'},
+
+{id:'l15',part:'dfam',title:'Snares and hats from noise',
+ goal:'Use noise through the filter, with a short filter envelope, to make snares and hi-hats.',
+ knobs:[{n:'VCO 1 LEVEL',h:7,hot:1},{n:'NOISE / EXT LEVEL',h:15,hot:1},{n:'VCF',sw:'HP',hot:1},{n:'CUTOFF',h:13},{n:'VCF EG AMOUNT',h:14},{n:'VCF DECAY',h:9,hot:1},{n:'VCA DECAY',h:9},{n:'RESONANCE',h:7}],
+ steps:[
+  'Turn <b>VCO 1 LEVEL</b> fully left and <b>NOISE / EXT LEVEL</b> to 3 o\'clock. You hear only noise hits.',
+  'Flip the <b>VCF</b> switch to <b>HP</b> (high pass). Set CUTOFF high and VCA DECAY short: a closed hi-hat "tss".',
+  'Lengthen <b>VCA DECAY</b> for an open hat "tsssh".',
+  'Flip to <b>LP</b>, CUTOFF 12 o\'clock, bring VCO 1 LEVEL back to 12 o\'clock with a high VCO 1 FREQUENCY and short decays: a snare, tone plus noise.',
+  'Add RESONANCE and sweep CUTOFF for ringing, metallic noise.'
+ ],
+ listen:'High pass noise with a short decay is a hat. Noise plus a short tone is a snare. The filter decides whether the noise sounds bright and sizzly or dark and thuddy.',
+ why:'The DFAM is one voice, so it plays one drum sound at a time. The trick, coming in Lesson 16, is to change the sound per step with velocity and pitch. Here you are learning which knobs make which drum family.'},
+
+{id:'l16',part:'dfam',title:'Pitch and velocity per step',
+ goal:'Use the two rows of eight knobs to give each step its own pitch and loudness, so one voice plays a whole beat.',
+ knobs:[{n:'SEQ PITCH MOD',sw:'VCO 1&2',hot:1},{n:'VCO 1 LEVEL',h:15},{n:'NOISE / EXT LEVEL',h:12},{n:'VCF',sw:'LP'},{n:'VCO 1 EG AMOUNT',h:15},{n:'VCO DECAY',h:9},{n:'VCA DECAY',h:10}],
+ steps:[
+  'Restore a kick-plus-noise sound (Lesson 13 settings work).',
+  'Turn VELOCITY knobs 2, 4, 6 and 8 fully left. Those steps go silent: you now have a four-on-the-floor beat with gaps.',
+  'Bring VELOCITY 4 and 8 back to about 1 o\'clock: quieter hits between the loud ones.',
+  'Set <b>SEQ PITCH MOD</b> to <b>VCO 1&2</b>. Turn individual <b>PITCH</b> knobs left and right: low steps sound like kicks and toms, high ones like rimshots.',
+  'Stop the sequencer, use ADVANCE to land on a step, and tap TRIGGER while adjusting its PITCH and VELOCITY. Then run it again.'
+ ],
+ listen:'One sound becomes a drum kit: low pitched loud steps act as kicks, high pitched quiet ones as percussion, silent steps as rests. Velocity also changes the envelope depth, so quieter steps sound softer, not just lower in volume.',
+ why:'Velocity sets each step\'s envelope level (0 to 5 volts per the manual), and at fully left the step makes no sound. SEQ PITCH MOD chooses whether the PITCH row moves both oscillators, only VCO 2, or neither. This "parameter per step" idea is how DFAM gets variety from one voice.'},
+
+{id:'l17',part:'dfam',title:'Metal and bells: FM and sync',
+ goal:'Bring in VCO 2 and use frequency modulation (FM) and hard sync for clangs, bells and cowbells.',
+ knobs:[{n:'VCO 2 LEVEL',h:15,hot:1},{n:'VCO 1 LEVEL',h:7},{n:'VCO 2 FREQUENCY',h:13},{n:'1→2 FM AMOUNT',h:7,hot:1},{n:'HARD SYNC',sw:'OFF',hot:1},{n:'VCO 2 EG AMOUNT',h:12},{n:'VCA DECAY',h:11}],
+ steps:[
+  'Mute VCO 1 (LEVEL fully left) and bring up <b>VCO 2 LEVEL</b>. Set SEQ PITCH MOD to <b>VCO 2</b> so the PITCH row moves only VCO 2.',
+  'Bring VCO 1 LEVEL back up to hear both oscillators. Detune VCO 2 FREQUENCY against VCO 1 for a two-tone cowbell sound.',
+  'Raise <b>1→2 FM AMOUNT</b> slowly. VCO 1 now wobbles VCO 2\'s pitch at audio speed.',
+  'Flip <b>HARD SYNC</b> on and sweep VCO 2 FREQUENCY: a tearing, vocal sweep. Add some VCO 2 EG AMOUNT for a "zap".',
+  'Turn FM back to fully left and HARD SYNC off when done.'
+ ],
+ listen:'A little FM gives bell and metal tones with inharmonic overtones; a lot gives harsh noise. Sync locks VCO 2 to VCO 1\'s cycle, so sweeping VCO 2 changes timbre instead of pitch.',
+ why:'FM is modulation at audio rate: the same idea as the LFO vibrato in Lesson 9, but so fast that it creates new tones instead of wobble. Metallic percussion (cowbells, cymbals, gongs) comes from these clashing, inharmonic frequencies.'},
+
+{id:'l18',part:'dfam',title:'Shaping the hit',
+ goal:'Use the VCA envelope controls to change the feel from clicky drums to soft shakers and bass.',
+ knobs:[{n:'VCA EG',sw:'SLOW',hot:1},{n:'VCA DECAY',h:13,hot:1},{n:'VCF DECAY',h:10},{n:'VOLUME',h:10}],
+ steps:[
+  'With a pattern running, flip <b>VCA EG</b> between <b>FAST</b> and <b>SLOW</b>.',
+  'With SLOW, use noise only and a medium VCA DECAY: a shaker. Use VCO 1 only with no pitch envelope: a soft bass note.',
+  'Turn <b>VCA DECAY</b> fully right and listen to notes ring into each other. That is nearly a drone.',
+  'Pair a short VCF DECAY with a longer VCA DECAY: the tone starts bright and continues dull, a subtler drum.'
+ ],
+ listen:'FAST attack is a sharp click; SLOW softens the front of each hit. Long VCA decay turns drums into tones that overlap.',
+ why:'Sound On Sound\'s review measures the FAST/SLOW switch as changing the VCA attack from about 1 ms to 100 ms. That small change is the difference between a drum machine and a bass synth, and it shows the DFAM is a full synth voice, not just drums.'},
+
+{id:'l19',part:'both',title:'One clock for both',
+ goal:'Sync the two sequencers so the DFAM beat and Mother-32 bass line play in time.',
+ knobs:[{n:'Mother-32 TEMPO',h:12,hot:1}],
+ patch:[['Mother-32 ASSIGN (out)','DFAM ADV/CLOCK (in)']],
+ steps:[
+  'Stop both sequencers. Make sure the Mother-32 has an 8-step pattern (Lesson 10).',
+  'Patch from the Mother-32 <b>ASSIGN</b> output to the DFAM <b>ADV/CLOCK</b> input. ASSIGN sends one clock pulse per sequencer step by default.',
+  'Press <b>RUN/STOP</b> on the DFAM first, then <b>RUN/STOP</b> on the Mother-32 (this is the order Moog\'s DFAM manual gives).',
+  'Turn the Mother-32 <b>TEMPO</b>. Both now change speed together. The DFAM TEMPO knob no longer does anything.',
+  'If they drift out of step, stop both, press RESET on the Mother-32, and restart in the same order.'
+ ],
+ listen:'Bass line and drums locked together. Each step of the bass lines up with a step of the beat.',
+ why:'Per the DFAM manual, each rising edge at ADV/CLOCK advances the sequence one step and the TEMPO knob is ignored. One instrument becomes the master clock and the other follows: the same idea scales up to whole studios.'},
+
+{id:'l20',part:'both',title:'DFAM plays the Mother-32',
+ goal:'Use the DFAM\'s sequencer as a second sequencer for the Mother-32 voice.',
+ knobs:[{n:'M32 VCA MODE',sw:'EG'},{n:'M32 ATTACK',h:7,hot:1},{n:'M32 SUSTAIN',sw:'OFF'},{n:'M32 DECAY',h:11},{n:'DFAM PITCH knobs',h:12,hot:1}],
+ patch:[['DFAM TRIGGER (out)','Mother-32 GATE (in)'],['DFAM PITCH (out)','Mother-32 VCO 1V/OCT (in)'],['DFAM VELOCITY (out)','Mother-32 VCF CUTOFF (in)']],
+ steps:[
+  'Remove the sync cable and stop the Mother-32 sequencer. Run the DFAM on its own.',
+  'Patch DFAM <b>TRIGGER</b> out to Mother-32 <b>GATE</b> in. Set the Mother-32 ATTACK fully left and SUSTAIN OFF, because the trigger is only about 1 ms long.',
+  'Patch DFAM <b>PITCH</b> out to Mother-32 <b>VCO 1V/OCT</b> in. Now each DFAM PITCH knob sets a Mother-32 note.',
+  'Keep the PITCH knobs close to 12 o\'clock: small moves are big pitch changes. Tune each step by ear (stop, ADVANCE, TRIGGER).',
+  'Add DFAM <b>VELOCITY</b> out to Mother-32 <b>VCF CUTOFF</b> in: the VELOCITY row now also brightens each bass note.'
+ ],
+ listen:'The Mother-32 playing an 8-step melody that moves with the DFAM, its notes set by the DFAM PITCH knobs. Drums and bass now share one pattern.',
+ why:'The DFAM manual lists PITCH out as -5 to +5 volts and VELOCITY out as 0 to +5 volts. That is a 10-octave range across the knob, which is why fine tuning matters. The PITCH knobs are not quantized to notes, so you tune them like an old analog sequencer.'},
+
+{id:'l21',part:'both',title:'Cross-modulation',
+ goal:'Use the Mother-32\'s LFO to slowly reshape the DFAM drums, so the beat evolves on its own.',
+ knobs:[{n:'M32 LFO RATE',h:9,hot:1},{n:'M32 LFO WAVE',sw:'TRIANGLE'}],
+ patch:[['Mother-32 LFO TRIANGLE (out)','DFAM VCF DECAY (in)'],['Mother-32 LFO SQUARE (out)','DFAM VCO 2 CV (in)']],
+ steps:[
+  'Restore the clock sync from Lesson 19 so both play together.',
+  'Patch Mother-32 <b>LFO TRIANGLE</b> to DFAM <b>VCF DECAY</b> in. Set the LFO slow. With a noise-based sound, hats will slowly open and close over several bars.',
+  'Move that cable to DFAM <b>VCO 2 CV</b> with VCO 2 audible: its pitch drifts up and down.',
+  'Try LFO SQUARE into VCO 2 CV: VCO 2 flips between two tunings every few bars, like an alternate drum kit.',
+  'Experiment: any output into any input is safe. When you find something good, write down the knobs and cables.'
+ ],
+ listen:'A loop that changes slowly by itself instead of repeating exactly. This is what makes modular-style patches feel alive.',
+ why:'You started with one oscillator and a volume knob. Now one instrument\'s modulation source is shaping another instrument\'s sound. That is everything: sources, modifiers, modulators and cables. From here, Moog\'s patch books and your own experiments are the next lessons.'}
+];
+
+const ang=h=>(h-12)*30; // 7 -> -150deg, 17 -> +150deg
+const knob=k=>{
+ if(k.sw) return `<div class="knob${k.hot?' hot':''}"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="8" width="20" height="48" rx="4" fill="#2a2a2a" stroke="#555"/><rect x="25" y="13" width="14" height="18" rx="3" fill="#e8e2d6"/></svg><b>${k.n}</b>${k.sw}</div>`;
+ const a=ang(k.h)*Math.PI/180, x=32+Math.sin(a)*19, y=32-Math.cos(a)*19;
+ const hr=k.h>12?k.h-12:k.h, lab=k.h===7?'fully left':k.h===17?'fully right':k.h%1?`${Math.floor(hr)}:30`:`${hr} o'clock`;
+ return `<div class="knob${k.hot?' hot':''}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 47 A27 27 0 1 1 51 47" fill="none" stroke="#3a3a3a" stroke-width="3"/><circle cx="32" cy="32" r="22" fill="#2a2a2a" stroke="#4a4a4a"/><circle cx="32" cy="32" r="16" fill="#1a1a1a"/><line x1="32" y1="32" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${k.hot?'#ff3b2f':'#f1ede4'}" stroke-width="4" stroke-linecap="round"/></svg><b>${k.n}</b>${lab}</div>`;
+};
+
+let done={};
+try{done=JSON.parse(localStorage.getItem('m32dfam-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('m32dfam-done',JSON.stringify(done))}catch(e){}};
+
+const lessonHTML=(l,i)=>l.soon
+ ?`<article class="lesson soon" id="${l.id}"><div class="lhead"><h3><span class="num">Lesson ${i}</span> ${l.title}</h3><span>Coming next</span></div><p class="goal">${l.goal}</p></article>`
+ :`<article class="lesson" id="${l.id}">
+   <div class="lhead"><h3><span class="num">Lesson ${i}</span> ${l.title}</h3>
+   <label class="check"><input type="checkbox" id="c-${l.id}" data-id="${l.id}" ${done[l.id]?'checked':''}> Done</label></div>
+   <p class="goal">${l.goal}</p>
+   <div class="grid">
+     <div><h4>Set the panel</h4><div class="knobs">${l.knobs.map(knob).join('')}</div>${l.patch?`<h4 class="ph">Patch cables</h4><ul class="patch">${l.patch.map(([a,b])=>`<li><b>${a}</b> → <b>${b}</b></li>`).join('')}</ul>`:''}</div>
+     <div><h4>Do this</h4><ol class="steps">${l.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+       <div class="listen"><b>Listen for:</b> ${l.listen}</div>
+       <p class="why"><b>Why it matters:</b> ${l.why}</p>
+       ${l.video?`<p class="video">Watch: <a href="${l.video.url}">${l.video.title}</a></p>`:''}
+     </div>
+   </div></article>`;
+
+const course=document.getElementById('course');
+course.innerHTML=parts.map(p=>`<h2 class="part" id="${p.id}">${p.title}</h2><p class="partnote">${p.note}</p>`+
+  L.map((l,i)=>l.part===p.id?lessonHTML(l,i):'').join('')).join('');
+
+const ready=L.filter(l=>!l.soon);
+const render=()=>{
+ document.getElementById('nav').innerHTML=L.map((l,i)=>`<a href="#${l.id}" class="${l.soon?'soon':''} ${done[l.id]?'done':''}">${i}. ${l.title}</a>`).join('');
+ const n=ready.filter(l=>done[l.id]).length;
+ document.getElementById('pbar').style.width=(100*n/L.length)+'%';
+ document.getElementById('ptext').textContent=`${n} of ${L.length} lessons done. `;
+};
+course.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;save();render()});
+
+const blocks=[['VCO',76],['MIXER',184],['VCF',292],['VCA',400]];
+document.getElementById('blocks').innerHTML=blocks.map(([t,x])=>`<rect x="${x-42}" y="86" width="84" height="48" rx="6" fill="#262626" stroke="#555"/><text x="${x}" y="115">${t}</text>`).join('');
+render();
+}
+</script>
+</body>
+</html>
